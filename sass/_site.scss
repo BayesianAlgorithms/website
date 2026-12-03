@@ -66,6 +66,10 @@ a:hover {
     :is(&, .proof) + aside:has(+ :is(&)) {
         margin-top: 0;
     }
+    > :first-child > strong:first-child > a {
+        --color-primary: var(--color-text);
+        --color-black: var(--color-white);
+    }
 }
 .callout, .definition, .theorem, .example, .lemma, .proposition, .result {
     font-family: $font-slanted;

@@ -571,7 +571,7 @@ function listItem(digit, star, label, rest, s) {
 function beginTheorem(kind, name, s, macro) {
     const refKind = kind.charAt(0).toUpperCase() + kind.slice(1);
     const number = kind === 'exercise' ? `${s.chapter}.${++s.ex}` : `${s.chapter}.${++s.thm}`;
-    const node = {t: 'theorem', kind, refKind, number, name, macro, id: '', body: [], no: s.lineNo};
+    const node = {t: 'theorem', kind, refKind, number, name, macro, id: `${kind}-${number.replace('.', '-')}`, body: [], no: s.lineNo};
     s.ref = node;
     s.add(node);
     s.envs.push(node);
@@ -713,13 +713,13 @@ const SERIALIZERS = {
         e.blank();
         const exercise = node.kind === 'exercise';
         const args = [
-            ...node.id ? [`id="${node.id}"`] : [],
+            `id="${node.id}"`,
             `kind="${node.kind}"`,
             ...node.name && !exercise ? [`name="${inline(node.name, e)}"`] : [],
         ];
         const head = exercise ? node.number : `${node.refKind} ${node.number}`;
         const note = exercise && node.name ? ` (${inline(node.name, e)})` : '';
-        e.emit(`{% <theorem ${args.join(' ')}> %}`, `**${head}${note}.**`);
+        e.emit(`{% <theorem ${args.join(' ')}> %}`, `**[${head}](#${node.id})${note}.**`);
         node.body.forEach(child => SERIALIZERS[child.t](child, e));
         e.trim();
         e.emit('{% </theorem> %}');
@@ -768,7 +768,7 @@ const SERIALIZERS = {
     // references land on the original statement; its name is not repeated
     replay: (node, e) => {
         e.blank();
-        if (node.target) SERIALIZERS.theorem({...node.target, name: undefined, id: node.target.id && `${node.target.id}-restate`}, e);
+        if (node.target) SERIALIZERS.theorem({...node.target, name: undefined, id: `${node.target.id}-restate`}, e);
         else e.emit(inline(node.line, e));
     },
     marginnote: (node, e) => {

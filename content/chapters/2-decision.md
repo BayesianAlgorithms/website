@@ -27,7 +27,7 @@ Let us begin.
 We start with the most important definition in this book.
 
 {% <theorem id="def-decision-problem" kind="definition" name="Episodic Decision Problem"> %}
-**Definition 2.1.**
+**[Definition 2.1](#def-decision-problem).**
 An *episodic decision problem* is defined by the following:
 1. An *action space* `$A$`.
 2. A *reward function class* `$\mathcal{R} \subseteq \{r : A\to\mathbb{R}\}$`.
@@ -60,8 +60,8 @@ It is not the most general form possible---in particular, it excludes adaptive a
 Let us now consider a set of examples, which will serve to make this otherwise-abstract concept significantly more concrete.
 We will start with the simplest one---the trivial case in which there is no uncertainty.
 
-{% <theorem kind="example" name="Trivial Episodic Decision Problem"> %}
-**Example 2.2.**
+{% <theorem id="example-2-2" kind="example" name="Trivial Episodic Decision Problem"> %}
+**[Example 2.2](#example-2-2).**
 An episodic decision problem is called *trivial* if `$\mathcal{R} = \{r\}$` is a singleton.
 {% </theorem> %}
 
@@ -78,8 +78,8 @@ By doing so, the learner can achieve the best possible reward irrespective of th
 A related form of triviality also occurs if `$|A|=1$`: without distinct actions, there is nothing to learn and no need for exploration.
 To see these phenomena, we consider the next example.
 
-{% <theorem kind="example" name="Multi-armed Bandit"> %}
-**Example 2.3.**
+{% <theorem id="example-2-3" kind="example" name="Multi-armed Bandit"> %}
+**[Example 2.3](#example-2-3).**
 An episodic decision problem is called a *stochastic multi-armed bandit* with `$K\in\mathbb{N}$` *arms* and standard Gaussian noise if:
 1. The action space is `$A = [K]$`.
 2. The reward function class is `$\mathcal{R} = \{r : A \to [-1,1]\}$`.
@@ -106,8 +106,8 @@ Indeed, it is often a good idea to first understand how a given setting works by
 
 There is absolutely nothing which stops us from defining bandits in substantially greater generality.
 
-{% <theorem kind="example" name="Bandit"> %}
-**Example 2.4.**
+{% <theorem id="example-2-4" kind="example" name="Bandit"> %}
+**[Example 2.4](#example-2-4).**
 An episodic decision problem is called a *bandit* if:
 1. The observation space is `$\Sigma=\mathbb{R}$`.
 2. The feedback function is `$\sigma(r,a)=r(a) + \varepsilon(a)$`, where `$\varepsilon$`, called the *noise*, is a random variable satisfying `$\operatorname*{\mathbb{E}} \varepsilon(a) = 0$`.
@@ -119,8 +119,8 @@ Only the structure of the feedback function---namely, *play an action, learn abo
 
 We can contrast bandits with an episodic decision problem with a simpler feedback structure, given as follows.
 
-{% <theorem kind="example" name="Stochastic Online Learning"> %}
-**Example 2.5.**
+{% <theorem id="example-2-5" kind="example" name="Stochastic Online Learning"> %}
+**[Example 2.5](#example-2-5).**
 An episodic decision problem is called a *stochastic online learning* problem with `$N\in\mathbb{N}$` *actions* and Gaussian noise if:
 1. The action space is `$A = [N]$`.
 2. The reward function class is `$\mathcal{R} = \{r : A \to [-1,1]\}$`.
@@ -133,8 +133,8 @@ Here, unlike in a bandit, the learner observes a noisy version of the reward of 
 This means the learner no longer has to explore---at least, as long as the problem variant in question is not adversarial.
 In [Chapter 7](/chapters/thompson-sampling/), we will see that the adversarial variant of this problem---where, as before, one would typically consider `$\varepsilon=0$` deterministically---is surprisingly rich, and provides a good idealized setting within which one can study randomized exploration from a fundamental point of view.
 
-{% <theorem kind="example" name="Full Feedback"> %}
-**Example 2.6.**
+{% <theorem id="example-2-6" kind="example" name="Full Feedback"> %}
+**[Example 2.6](#example-2-6).**
 An episodic decision problem is called a general-action *online learning* problem, or is said to have *full feedback*, if:
 1. The observation space is `$\Sigma=\mathbb{R}^A$`.
 2. The feedback function is `$\sigma(r,a)=r + \varepsilon$`, where `$\varepsilon : A \to \mathbb{R}$`, called the *noise*, is a random function satisfying `$\operatorname*{\mathbb{E}} \varepsilon(a) = 0$` for all `$a$`.
@@ -143,8 +143,8 @@ An episodic decision problem is called a general-action *online learning* proble
 There are many possible episodic decision problems which sit in-between full feedback and bandit feedback---that is, ones where the learner observes the reward of the action they take, potentially up to noise, along with additional side information that the learner can benefit from.
 These are as follows.
 
-{% <theorem kind="example" name="Decision-making with Structured Observations"> %}
-**Example 2.7.**
+{% <theorem id="example-2-7" kind="example" name="Decision-making with Structured Observations"> %}
+**[Example 2.7](#example-2-7).**
 An episodic decision problem is said to have *stronger-than-bandit feedback*, if:
 1. The observation space is `$\Sigma = O \times \mathbb{R}$` for some *observation space* `$O$`.
 2. The feedback function is `$\sigma(r,a) = (o(r,a), r(a) + \varepsilon(a))$` for a function `$o : \mathcal{R} \times A \to O$`, where we have `$\operatorname*{\mathbb{E}} \varepsilon(a) = 0$`.
@@ -157,8 +157,8 @@ We refer the interested reader to {% <cite keys={["foster23"]} n={[1]}> %}Foster
 
 Decision-making with structured observations is not the only such class: one can also say a surprising amount about problems where `$A$`, `$\Sigma$`, and `$\mathcal{R}$` are finite.
 
-{% <theorem kind="example" name="Partial Monitoring Game"> %}
-**Example 2.8.**
+{% <theorem id="example-2-8" kind="example" name="Partial Monitoring Game"> %}
+**[Example 2.8](#example-2-8).**
 An episodic decision problem is said to be a *partial monitoring game* if:
 1. The action space `$A$` is a finite set.
 2. The reward function class `$\mathcal{R}$` is a finite set.
@@ -180,8 +180,8 @@ Comparatively less is known about algorithms for this problem class.
 
 We now turn to examples of a different kind---namely, problems that capture the structure of numerical algorithms used for various purposes in the mathematical and computer sciences.
 
-{% <theorem kind="example" name="First-order Convex Optimization"> %}
-**Example 2.9.**
+{% <theorem id="example-2-9" kind="example" name="First-order Convex Optimization"> %}
+**[Example 2.9](#example-2-9).**
 An episodic decision problem is said to be a *convex optimization problem with a first-order oracle* if:
 1. The action space `$A\subseteq\mathbb{R}^d$` is a convex set.
 2. The reward function class `$\mathcal{R} = -\operatorname{Cvx}(A)$`, namely the space of all (negations of) convex functions over `$A$`.
@@ -201,8 +201,8 @@ This example should immediately evoke the level of generality that episodic deci
 Among such problems, in this book, we will focus on the class of *black-box optimization*---where we note that black-box optimization problems can also be seen as bandits where `$A = [0,1]^d$` and `$\mathcal{R}$` consists of continuous functions with an additional prescribed degree of smoothness.
 There is one more problem class which is very much worthy of mention in our overview.
 
-{% <theorem kind="example" name="Episodic Reinforcement Learning"> %}
-**Example 2.10.**
+{% <theorem id="example-2-10" kind="example" name="Episodic Reinforcement Learning"> %}
+**[Example 2.10](#example-2-10).**
 Let `$(\mathcal{S},\mathcal{A},r,p,\gamma)$` be an infinite-horizon discounted Markov decision process with initial state `$s_0\in\mathcal{S}$`, and let `$\mathcal{R}'$` be a class of reward functions for the Markov decision process, with `$r\in\mathcal{R}'$`.
 An episodic decision problem is said to be an *episodic reinforcement learning problem* if:
 1. The action space is taken to be the space of policies, namely `$\Pi = \{\pi : \mathcal{S}\to\mathcal{A}\}$`, where this symbol is used in place of `$A$` to clarify notation.
@@ -239,7 +239,7 @@ We now define the notion of an *algorithm*, previously used informally during ou
 Let `$\operatorname{Seq}(\cdot )$` be the space of finite-length sequences, defined over an underlying set.
 
 {% <theorem id="def-algorithm" kind="definition" name="Decision-making Algorithm"> %}
-**Definition 2.11.**
+**[Definition 2.11](#def-algorithm).**
 An *algorithm* for solving an episodic decision problem is a function `$p : \operatorname{Seq}(A \times \Sigma) \to \mathcal{M}_1(A)$`.
 We refer to the space of algorithms as `$\mathcal{P}$`.
 {% </theorem> %}
@@ -247,8 +247,8 @@ We refer to the space of algorithms as `$\mathcal{P}$`.
 Algorithms are also sometimes called *policies* or *strategies*, and we may use these terms interchangeably, unless this would become ambiguous in the given context.
 The simplest possible algorithm one should generally consider consists of playing actions uniformly at random, without any learning.
 
-{% <theorem kind="definition" name="Random Search"> %}
-**Definition 2.12.**
+{% <theorem id="definition-2-12" kind="definition" name="Random Search"> %}
+**[Definition 2.12](#definition-2-12).**
 Suppose `$A$` is either a finite set, or a sufficiently well-behaved compact subset of `$\mathbb{R}^d$`.
 The *random search* algorithm plays actions uniformly at random at all times `$t$`, that is
 ```
@@ -268,8 +268,8 @@ In formulating an algorithm, recall that the learner is allowed to use the rewar
 We now take the first step to introducing the class of algorithms this book is named after.
 Let `$\mathcal{M}_1(\cdot \mid\cdot )$` be the space of all conditional distributions---formally, the space of probability kernels---over a given pair of sets.
 
-{% <theorem kind="definition" name="Bayesian Model"> %}
-**Definition 2.13.**
+{% <theorem id="definition-2-13" kind="definition" name="Bayesian Model"> %}
+**[Definition 2.13](#definition-2-13).**
 A *Bayesian model* is defined by the following:
 1. Let `$p_r \in\mathcal{M}_1(\mathcal{R})$` be the *prior*.
 2. Let `$p_{s\mid r,a} \in\mathcal{M}_1(\Sigma\mid\mathcal{R}\times A)$` be the *likelihood*.
@@ -289,8 +289,8 @@ By itself, a Bayesian model only describes *how to learn*.
 It does *not* describe *what to do* with what has been learned---how to use the obtained representation of the learner's uncertainty to select future actions.
 This additional ingredient must be specified in order to obtain an actual algorithm.
 
-{% <theorem kind="definition" name="Bayesian Algorithm"> %}
-**Definition 2.14.**
+{% <theorem id="definition-2-14" kind="definition" name="Bayesian Algorithm"> %}
+**[Definition 2.14](#definition-2-14).**
 A *Bayesian decision-making algorithm* is a pair consisting of a Bayesian model and a potentially-randomized *decision rule*
 ```
 $$
@@ -316,8 +316,8 @@ Thus, throughout this book, we will find ourselves thinking about Bayesian algor
 We will return to this concept in the sequel, once we have developed an understanding of how to evaluate models under different forms of reality.
 The vast majority of Bayesian algorithms in current use come from the following class.
 
-{% <theorem kind="definition" name="Acquisition Function"> %}
-**Definition 2.15.**
+{% <theorem id="definition-2-15" kind="definition" name="Acquisition Function"> %}
+**[Definition 2.15](#definition-2-15).**
 A Bayesian decision-making algorithm is said to be based on an *acquisition function* `$\alpha_t : A \to \mathbb{R}$`, which we potentially allow to be random, if, for every posterior distribution, its decision rule takes the form
 ```
 $$
@@ -339,8 +339,8 @@ Every Bayesian algorithm class considered in this book will turn out to have the
 
 Having formalized the notion of a decision-making algorithm, and introduced the class of algorithms we will study, we now turn to the question of what it means for an algorithm to *perform well*, starting from the stochastic variant where there is a single ground-truth reward function `$r$`.
 
-{% <theorem kind="definition" name="Regret"> %}
-**Definition 2.16.**
+{% <theorem id="definition-2-16" kind="definition" name="Regret"> %}
+**[Definition 2.16](#definition-2-16).**
 The *regret* of an algorithm `$p$` is defined as
 ```
 $$
@@ -376,8 +376,8 @@ The remaining `$\varepsilon$`-probability might correspond to extremely rare cas
 The notion presented above is sometimes called *cumulative regret*, since it counts all rewards at all time points.
 This is not the only reasonable choice: one can just as well restrict attention to the reward obtained at the final time point.
 
-{% <theorem kind="definition" name="Simple Regret"> %}
-**Definition 2.17.**
+{% <theorem id="definition-2-17" kind="definition" name="Simple Regret"> %}
+**[Definition 2.17](#definition-2-17).**
 The *simple regret* of an algorithm `$p$` is defined as
 ```
 $$
@@ -394,8 +394,8 @@ We will see that its overall behavior is similar---but, for a given algorithm cl
 Both of the preceding notions are finite-horizon notions, in the sense that they are defined for a given `$T\in\mathbb{N}$`.
 It can be just as natural to instead work with an infinite-horizon discounted formulation, as follows.
 
-{% <theorem kind="definition" name="Discounted Cumulative Regret"> %}
-**Definition 2.18.**
+{% <theorem id="definition-2-18" kind="definition" name="Discounted Cumulative Regret"> %}
+**[Definition 2.18](#definition-2-18).**
 Let `$\gamma<1$`.
 The *discounted cumulative regret* of an algorithm `$p$` is defined as
 ```
@@ -440,8 +440,8 @@ A second way to introduce stationarity with respect to time is to *allow the alg
 To facilitate non-trivial behavior, we introduce a strictly positive cost function `$c : A \to \mathbb{R}$`.
 We can then define the following notion.
 
-{% <theorem kind="definition" name="Cost-adjusted Simple Regret"> %}
-**Definition 2.19.**
+{% <theorem id="definition-2-19" kind="definition" name="Cost-adjusted Simple Regret"> %}
+**[Definition 2.19](#definition-2-19).**
 The *cost-adjusted simple regret* of an algorithm `$p$` is defined as
 ```
 $$
@@ -461,8 +461,8 @@ We use simple rather than cumulative regret to ensure stopping immediately is no
 In general, one can mix-and-match the definitions of this chapter as needed, in essentially all cases where it makes sense to do so.
 We now turn to regret for non-stochastic variants.
 
-{% <theorem kind="definition" name="Bayesian Regret"> %}
-**Definition 2.20.**
+{% <theorem id="definition-2-20" kind="definition" name="Bayesian Regret"> %}
+**[Definition 2.20](#definition-2-20).**
 The *Bayesian regret* of an algorithm `$p$` is defined as
 ```
 $$
@@ -486,7 +486,7 @@ We have used the term *Bayesian* to refer to several distinct concepts: (i) epis
 When the first and third concepts are combined, something very special happens: the formulation gives rise to a Markov decision process.
 
 {% <theorem id="def-underlying-mdp" kind="definition" name="Underlying MDP"> %}
-**Definition 2.21.**
+**[Definition 2.21](#def-underlying-mdp).**
 For an episodic decision problem of the Bayesian variant, define its *underlying Markov decision process* by:
 1. States: `$S_{\operatorname{MDP}} = \operatorname{Seq}(A\times\Sigma)$`, with initial state `$s_0 = \emptyset$`.
 2. Actions: `$A_{\operatorname{MDP}} = A$`.
@@ -535,8 +535,8 @@ Defining what it means to be analogous is tricky, because a given feedback funct
 To handle this, the rough idea is to start with `$\sigma$`, and replace each reward `$r\in\mathcal{R}$` by some `$r'\in\mathcal{R}'$`: this completely changes the rewards, but preserves feedback structure, since the rest of `$\sigma$` is kept the same.
 These rewards `$r'$` can potentially include new actions `$a'\notin A$`, as long as they are assumed to be non-informative.
 
-{% <theorem kind="definition"> %}
-**Definition 2.22.**
+{% <theorem id="definition-2-22" kind="definition"> %}
+**[Definition 2.22](#definition-2-22).**
 Let `$\sigma : \mathcal{R} \times A \to \mathcal{M}_1(\Sigma)$` be a feedback function.
 A feedback function `$\sigma' : \mathcal{R}' \times A' \to \mathcal{M}_1(\Sigma')$` is said to be *analogous to `$\sigma$`* if:
 1. We have `$A \subseteq A'$`.
@@ -559,7 +559,7 @@ Observe that this set differs for different `$\sigma$`: the more feedback is giv
 With these concepts at hand, we are finally ready to state the key result.
 
 {% <theorem id="thm-blackwell-informativeness" kind="theorem" name="Blackwell's Informativeness Theorem"> %}
-**Theorem 2.23.**
+**[Theorem 2.23](#thm-blackwell-informativeness).**
 Let `$\sigma_1 : \mathcal{R} \times A \to \mathcal{M}_1(\Sigma)$` and `$\sigma_2 : \mathcal{R} \times A \to \mathcal{M}_1(\Sigma)$` be two feedback functions, where `$A$` and `$\Sigma$` are assumed finite.
 Then the following are equivalent:
 1. For any two episodic decision problems of the Bayesian variant whose feedback functions are mutually-analogous to `$\sigma_1$` and `$\sigma_2$`, and where all other components are defined identically---including the priors and time horizons---the respective value functions satisfy `$V^*_{\operatorname{MDP},2}(s_0) \leq V^*_{\operatorname{MDP},1}(s_0)$`.
@@ -580,8 +580,8 @@ In all cases before, we compared ourselves with the optimal point, but for a seq
 What should one compare themselves to?
 The idea will be to introduce a *single* action `$a$` with respect to which to compare the algorithm's performance.
 
-{% <theorem kind="definition" name="Regret Relative to a Comparator Action"> %}
-**Definition 2.24.**
+{% <theorem id="definition-2-24" kind="definition" name="Regret Relative to a Comparator Action"> %}
+**[Definition 2.24](#definition-2-24).**
 For an adversarial episodic decision problem, the *regret* of an algorithm `$p$` relative to a *comparator action* `$a\in A$` is defined as
 ```
 $$
@@ -618,8 +618,8 @@ As these notions are more advanced, we defer them for the moment: the critical t
 To conclude our overview of regret, we will now state the book's first set of actual results, which will not be difficult: we will study the regret of random search, as well as the obviously-bad algorithm that picks some arbitrary point over and over again.
 This might seem like a rather dry exercise, but it is worth doing, because certain details carry implications for benchmarking and are therefore worth drawing attention to.
 
-{% <theorem kind="proposition" name="Regret of Random Search"> %}
-**Proposition 2.25.**
+{% <theorem id="proposition-2-25" kind="proposition" name="Regret of Random Search"> %}
+**[Proposition 2.25](#proposition-2-25).**
 For any reward function `$r$` which is bounded and not (almost everywhere) constant, random search incurs linear regret, namely
 ```
 $$
@@ -654,8 +654,8 @@ We have noted that random search is almost never a strong algorithm: it ignores 
 Nonetheless, its performance should be compared to an even-worse algorithm: one that picks some arbitrary point over and over again.
 Let us show how to carry this comparison out---under finite actions and bounded rewards, for concreteness.
 
-{% <theorem kind="proposition"> %}
-**Proposition 2.26.**
+{% <theorem id="proposition-2-26" kind="proposition"> %}
+**[Proposition 2.26](#proposition-2-26).**
 Let `$A$` be finite with `$|A|\geq2$`, and let `$\mathcal{R} = \{r : A\to[-1,1]\}$` consist of bounded functions.
 For an action `$a$`, let `$p_{\delta_a}$` be the algorithm that deterministically plays `$a$`.
 Then there is a reward function `$r_a\in\mathcal{R}$` for which
@@ -715,7 +715,7 @@ $$
 Let us see how this performs on a simple non-trivial example.
 
 {% <theorem id="prop-expected-value-lower-bound" kind="proposition"> %}
-**Proposition 2.27.**
+**[Proposition 2.27](#prop-expected-value-lower-bound).**
 Consider a stochastic multi-armed bandit, with `$|A|\geq 2$`, bounded rewards `$\mathcal{R} = \{r : A \to [0,1]\}$`, and standard Gaussian noise.
 Let the Bayesian model consist of a standard Gaussian prior on the rewards, along with a conjugate unit-variance Gaussian likelihood.
 Then, if the decision rule maximizes expected value, there is an `$r\in\mathcal{R}$` for which
@@ -766,8 +766,8 @@ The final ingredient we need to consider is some parameter that we can change in
 This could be the time horizon `$T$`, or for instance the size of the action space `$|A|$`.
 We will call the set of these variables `$V$`.
 
-{% <theorem kind="definition" name="Minimax Regret"> %}
-**Definition 2.28.**
+{% <theorem id="definition-2-28" kind="definition" name="Minimax Regret"> %}
+**[Definition 2.28](#definition-2-28).**
 Consider a family of episodic decision problems of the stochastic variant, parameterized by a set of variables `$v\in V\subseteq\mathbb{R}^d$`.
 Define the *minimax regret*
 ```
@@ -784,8 +784,8 @@ This means the difficulty is defined according to the best performance achievabl
 We assume throughout that the episodic decision problem is regular enough for this value to be well-defined.
 The difficulty of a Bayesian variant is defined similarly, but where we do not consider worst-case performance, and replace it with average-case performance with respect to the reward function's distribution.
 
-{% <theorem kind="definition" name="Bayesian-optimal Regret"> %}
-**Definition 2.29.**
+{% <theorem id="definition-2-29" kind="definition" name="Bayesian-optimal Regret"> %}
+**[Definition 2.29](#definition-2-29).**
 Consider a family of episodic decision problems of the Bayesian variant, parameterized by a set of variables `$v\in V\subseteq\mathbb{R}^d$`.
 Define the *Bayesian-optimal regret*
 ```
@@ -808,18 +808,18 @@ This notion of difficulty therefore mirrors perspectives commonly found in compl
 To aid understanding, we now briefly state the rate of the two most basic examples considered previously---the latter, under two different reward function classes.
 We will omit various restrictions on the variables to ease notation, and will defer proofs of the necessary statements to later.
 
-{% <theorem kind="example"> %}
-**Example 2.30.**
+{% <theorem id="example-2-30" kind="example"> %}
+**[Example 2.30](#example-2-30).**
 The difficulty of online learning with `$N = |A|$` total actions and bounded rewards `$\mathcal{R} = \{r : A \to [-1,1]\}$`, under either a stochastic variant with standard Gaussian noise, or an adversarial variant without noise, is `$\sqrt{T\log N}$`.
 {% </theorem> %}
 
-{% <theorem kind="example"> %}
-**Example 2.31.**
+{% <theorem id="example-2-31" kind="example"> %}
+**[Example 2.31](#example-2-31).**
 The difficulty of a multi-armed bandit with `$K = |A|$` arms and bounded rewards `$\mathcal{R} = \{r : A \to [-1,1]\}$`, under a stochastic variant with standard Gaussian noise, is `$\sqrt{KT}$`.
 {% </theorem> %}
 
-{% <theorem kind="example"> %}
-**Example 2.32.**
+{% <theorem id="example-2-32" kind="example"> %}
+**[Example 2.32](#example-2-32).**
 The difficulty of a multi-armed bandit with `$K = |A|$` arms and bounded rewards with a gap of at least `$\Delta$`, namely
 ```
 $$
@@ -885,8 +885,8 @@ The key idea is to not look for a family of difficult reward functions directly,
 Such a distribution should certify a regret lower bound in expectation.
 The key observation is that the existence of such a distribution implies the existence of a difficult reward function which certifies the required regret lower bound.
 
-{% <theorem kind="lemma"> %}
-**Lemma 2.33.**
+{% <theorem id="lemma-2-33" kind="lemma"> %}
+**[Lemma 2.33](#lemma-2-33).**
 Suppose there is a `$q\in\mathcal{M}_1(\mathcal{R})$` such that, for any `$p\in\mathcal{P}$`, we have
 ```
 $$
@@ -916,8 +916,8 @@ Naturally, these properties must be studied in full detail case-by-case.
 But there is a central principle to how they operate.
 Let us illustrate a special case of it through the following observation.
 
-{% <theorem kind="lemma" name="Equalizing Reward Distributions"> %}
-**Lemma 2.34.**
+{% <theorem id="lemma-2-34" kind="lemma" name="Equalizing Reward Distributions"> %}
+**[Lemma 2.34](#lemma-2-34).**
 Suppose that `$q$` is *equalizing*, in the sense that the function
 ```
 $$
@@ -958,8 +958,8 @@ One important exception is the adversarial full feedback setting.
 In presenting these results, we defer proofs to [Section 2.7](/chapters/decision-making-under-uncertainty/#2-7-deferred-proofs).
 The key reason for this is they represent a jump in difficulty---not a large one, but enough that we would rather focus attention on showcasing what is known, before seeing how.
 
-{% <theorem kind="proposition"> %}
-**Proposition 2.35.**
+{% <theorem id="proposition-2-35" kind="proposition"> %}
+**[Proposition 2.35](#proposition-2-35).**
 Consider adversarial online learning under full feedback, with bounded rewards `$\mathcal{R} = \{r : A \to [-1,1]\}$` and no noise.
 Define the reward distribution `$q$` to be independent Rademacher across time and actions, namely
 ```
@@ -1000,8 +1000,8 @@ This idea can be made precise in many distinct ways, and the guise through which
 As a result, we will develop this idea through presenting it in a number of relatively simple cases---though, in doing so, will try to cast as much emphasis on the broader picture as we can.
 We start with the setting that mirrors the preceding one---namely, stochastic online learning.
 
-{% <theorem kind="proposition"> %}
-**Proposition 2.36.**
+{% <theorem id="proposition-2-36" kind="proposition"> %}
+**[Proposition 2.36](#proposition-2-36).**
 Consider stochastic online learning under full feedback, with bounded rewards `$\mathcal{R} = \{r : A \to [0,1]\}$` and standard Gaussian noise.
 Define the reward distribution `$q$` according to
 ```
@@ -1036,7 +1036,7 @@ We used rewards in `$[0,1]$`, rather than `$[-1,1]$` as before, to simplify alge
 It turns out that the *exact same* reward distribution `$q$` is also the hard instance for stochastic bandits, with a proof that is similar in spirit, but slightly different in terms of its technical details.
 
 {% <theorem id="prop-bandit-lower-bound" kind="proposition"> %}
-**Proposition 2.37.**
+**[Proposition 2.37](#prop-bandit-lower-bound).**
 Consider a stochastic multi-armed bandit, with bounded rewards `$\mathcal{R} = \{r : A \to [0,1]\}$` and standard Gaussian noise.
 Define the reward distribution `$q$` according to
 ```
@@ -1067,7 +1067,7 @@ We now turn to the final example we will work out in detail: stochastic bandits,
 The most important aspect we will see is that this changes the rate.
 
 {% <theorem id="prop-bandit-lower-bound-with-gap" kind="proposition"> %}
-**Proposition 2.38.**
+**[Proposition 2.38](#prop-bandit-lower-bound-with-gap).**
 Consider a stochastic multi-armed bandit, where the rewards are bounded with a gap, namely
 ```
 $$
@@ -1114,8 +1114,8 @@ This concludes our presentation of lower bounds---specifically those for which w
 There are as many lower bound arguments in the literature as there are variations of episodic decision problems and related mathematical constructions, many with a rich and intricate structure.
 There is, however, one more result which we believe deserves presentation, because of how surprising it is.
 
-{% <theorem kind="result" name="Classification of Partial Monitoring Games"> %}
-**Result 2.39.**
+{% <theorem id="result-2-39" kind="result" name="Classification of Partial Monitoring Games"> %}
+**[Result 2.39](#result-2-39).**
 Consider an (adversarial) partial monitoring game, with a finite class of bounded but otherwise unstructured rewards `$\mathcal{R} \subset \{r : A \to [-1,1]\}$` with `$|\mathcal{R}|<\infty$`, and assume `$\sigma$` is deterministic.
 Then its difficulty is either:
 ```
@@ -1173,8 +1173,8 @@ We now discuss several decision-making-specific best practices.
 These help ensure that an empirical benchmark suite provides useful information about an algorithm's performance.
 Where possible, we will relate each best practice back to the theory seen so far, in order to contextualize it and justify the need to use it from first principles.
 
-{% <theorem kind="example" name="Black-box Optimization"> %}
-**Example 2.40.**
+{% <theorem id="example-2-40" kind="example" name="Black-box Optimization"> %}
+**[Example 2.40](#example-2-40).**
 An episodic decision problem is called a *black-box optimization problem* if:
 1. The action space is `$A = [0,1]^d$`.
 2. The reward function class `$\mathcal{R}\subseteq C(A;\mathbb{R})$` is a subset of the space of continuous functions.
@@ -1313,8 +1313,8 @@ The purpose here is to learn how the mathematical ideas map onto software, and g
 You should take a central role in designing your package's structure, abstractions, and interface, and think carefully about how to make them as clean as possible.
 You should hand over low-level numerical details to AI, and then verify that they are implemented correctly.
 
-{% <theorem kind="exercise"> %}
-**2.1 (Simple vs. Cumulative Regret).**
+{% <theorem id="exercise-2-1" kind="exercise"> %}
+**[2.1](#exercise-2-1) (Simple vs. Cumulative Regret).**
 In this exercise, you will study the relationship between simple and cumulative regret.
 Construct a pair of algorithms, which are allowed to depend on the time horizon `$T$`, where, respectively:
 1. Cumulative regret is `$o(T)$`, but simple regret does not converge to zero.
@@ -1342,8 +1342,8 @@ For `$T\geq2$`, show that:
 In doing so, you might find it helpful to work with the *time-horizon-weighted simple regret*, defined as `$t\cdot r_t(p,r)$`.
 {% </theorem> %}
 
-{% <theorem kind="exercise"> %}
-**2.2 (Budget-constrained Regret).**
+{% <theorem id="exercise-2-2" kind="exercise"> %}
+**[2.2](#exercise-2-2) (Budget-constrained Regret).**
 In this exercise, you will define another variant of an episodic decision problem, together with an associated form of regret.
 To do so, write down formal definitions for each of the following steps:
 1. Extend [Definition 2.1](/chapters/decision-making-under-uncertainty/#def-decision-problem) to additionally include a *cost function class* `$\mathcal{C}$`. Decide which components of the core definition need to be modified, and how, in order to ensure that the resulting definition makes technical sense.
@@ -1359,8 +1359,8 @@ For the last step, you are welcome to rely on informal reasoning: making this st
 The problem is that a very careful handling of tie-breaking rules may be needed to ensure that an appropriate Lagrange Multiplier Theorem actually holds with equality.
 {% </theorem> %}
 
-{% <theorem kind="exercise"> %}
-**2.3 (Research as an Episodic Decision Problem).**
+{% <theorem id="exercise-2-3" kind="exercise"> %}
+**[2.3](#exercise-2-3) (Research as an Episodic Decision Problem).**
 In this exercise, your goal will be to show that the process of studying the mathematical properties of an episodic decision problem can itself be viewed as an episodic decision problem.
 Assume that we have an episodic decision problem, together with a collection of `$N$` algorithms for solving that problem.
 Then:
@@ -1370,8 +1370,8 @@ Then:
 4. Describe the tradeoffs between explore and exploit which occur in your setup. How would you expect these to change, intuitively speaking, if a cost function class was added in, so that benchmarks were split into cheap-but-noisy and expensive-but-accurate options?
 {% </theorem> %}
 
-{% <theorem kind="exercise"> %}
-**2.4.**
+{% <theorem id="exercise-2-4" kind="exercise"> %}
+**[2.4](#exercise-2-4).**
 Build a library using your favorite machine learning programming framework for black-box global optimization benchmarking.
 To do so:
 1. Implement at least the *Ackley*, *Levy*, and *Rosenbrock* functions, whose expressions are given in [Appendix B](/chapters/appendix/#b-benchmarking-details).
@@ -1379,8 +1379,8 @@ To do so:
 3. Implement and test the random search algorithm on these benchmarks. How well does it do, in terms of regret?
 {% </theorem> %}
 
-{% <theorem kind="exercise"> %}
-**2.5.**
+{% <theorem id="exercise-2-5" kind="exercise"> %}
+**[2.5](#exercise-2-5).**
 Find a library built on top of your favorite machine learning programming framework which supports Bayesian learning via Gaussian process models, or any other model class of your choice.
 To prepare for exercises in future chapters, which will involve implementing Bayesian optimization under various acquisition functions, you will implement the abstractions needed to run a decision-making loop.
 To do so:
@@ -1393,12 +1393,12 @@ These will make it more clear how to organize your code cleanly.
 {% </theorem> %}
 
 {% <theorem id="ex-blackwell-informativeness-theorem" kind="exercise"> %}
-**2.6.**
+**[2.6](#ex-blackwell-informativeness-theorem).**
 Modify the proof of [Theorem 2.23](/chapters/decision-making-under-uncertainty/#thm-blackwell-informativeness) to relax the finiteness assumptions on `$A$` and `$\Sigma$`, replacing them with the most general notions you have command over. *Hint:* at minimum, we recommend taking `$A$`, `$\Sigma$`, and `$\mathcal{R}$` to be Polish topological spaces, with `$A$` and `$\Sigma$` compact, `$\mathcal{R}$` consisting of uniformly bounded functions, all relevant functions assumed measurable, and, if needed, garblings allowed to depend on the prior `$q$`. If the preceding notions are unfamiliar or difficult, try with `$A$` finite, `$\Sigma = [0,1]$`, and where `$\sigma$` admits a continuous Lebesgue density.
 {% </theorem> %}
 
 {% <theorem id="ex-bandit-lower-bound-with-gap" kind="exercise"> %}
-**2.7.**
+**[2.7](#ex-bandit-lower-bound-with-gap).**
 Prove [Proposition 2.38](/chapters/decision-making-under-uncertainty/#prop-bandit-lower-bound-with-gap). *Hint:* consider first learning the proof of [Proposition 2.37](/chapters/decision-making-under-uncertainty/#prop-bandit-lower-bound), which is similar. The main difference you should expect is that the argument's core will involve the Bretagnolle--Huber inequality instead of Pinsker's inequality.
 {% </theorem> %}
 
@@ -1407,7 +1407,7 @@ Prove [Proposition 2.38](/chapters/decision-making-under-uncertainty/#prop-bandi
 ## 2.7. Deferred Proofs
 
 {% <theorem id="thm-blackwell-informativeness-restate" kind="theorem"> %}
-**Theorem 2.23.**
+**[Theorem 2.23](#thm-blackwell-informativeness-restate).**
 Let `$\sigma_1 : \mathcal{R} \times A \to \mathcal{M}_1(\Sigma)$` and `$\sigma_2 : \mathcal{R} \times A \to \mathcal{M}_1(\Sigma)$` be two feedback functions, where `$A$` and `$\Sigma$` are assumed finite.
 Then the following are equivalent:
 1. For any two episodic decision problems of the Bayesian variant whose feedback functions are mutually-analogous to `$\sigma_1$` and `$\sigma_2$`, and where all other components are defined identically---including the priors and time horizons---the respective value functions satisfy `$V^*_{\operatorname{MDP},2}(s_0) \leq V^*_{\operatorname{MDP},1}(s_0)$`.
@@ -1648,7 +1648,7 @@ Part III follows.
 {% </proof> %}
 
 {% <theorem id="prop-expected-value-lower-bound-restate" kind="proposition"> %}
-**Proposition 2.27.**
+**[Proposition 2.27](#prop-expected-value-lower-bound-restate).**
 Consider a stochastic multi-armed bandit, with `$|A|\geq 2$`, bounded rewards `$\mathcal{R} = \{r : A \to [0,1]\}$`, and standard Gaussian noise.
 Let the Bayesian model consist of a standard Gaussian prior on the rewards, along with a conjugate unit-variance Gaussian likelihood.
 Then, if the decision rule maximizes expected value, there is an `$r\in\mathcal{R}$` for which
@@ -1743,8 +1743,8 @@ which, since `$\operatorname{\mathbb{P}}(U) \geq \frac{7}{10}\Phi(-3)$`, is `$\O
 The claim follows.
 {% </proof> %}
 
-{% <theorem kind="proposition"> %}
-**Proposition 2.35.**
+{% <theorem id="proposition-2-35-restate" kind="proposition"> %}
+**[Proposition 2.35](#proposition-2-35-restate).**
 Consider adversarial online learning under full feedback, with bounded rewards `$\mathcal{R} = \{r : A \to [-1,1]\}$` and no noise.
 Define the reward distribution `$q$` to be independent Rademacher across time and actions, namely
 ```
@@ -1902,8 +1902,8 @@ $$
 which gives the claim.
 {% </proof> %}
 
-{% <theorem kind="proposition"> %}
-**Proposition 2.36.**
+{% <theorem id="proposition-2-36-restate" kind="proposition"> %}
+**[Proposition 2.36](#proposition-2-36-restate).**
 Consider stochastic online learning under full feedback, with bounded rewards `$\mathcal{R} = \{r : A \to [0,1]\}$` and standard Gaussian noise.
 Define the reward distribution `$q$` according to
 ```
@@ -1986,7 +1986,7 @@ The claim follows by setting `$\varsigma^2=1$`.
 {% </proof> %}
 
 {% <theorem id="prop-bandit-lower-bound-restate" kind="proposition"> %}
-**Proposition 2.37.**
+**[Proposition 2.37](#prop-bandit-lower-bound-restate).**
 Consider a stochastic multi-armed bandit, with bounded rewards `$\mathcal{R} = \{r : A \to [0,1]\}$` and standard Gaussian noise.
 Define the reward distribution `$q$` according to
 ```
@@ -2109,7 +2109,7 @@ $$
 {% </proof> %}
 
 {% <theorem id="prop-bandit-lower-bound-with-gap-restate" kind="proposition"> %}
-**Proposition 2.38.**
+**[Proposition 2.38](#prop-bandit-lower-bound-with-gap-restate).**
 Consider a stochastic multi-armed bandit, where the rewards are bounded with a gap, namely
 ```
 $$

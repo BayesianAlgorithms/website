@@ -1,10 +1,10 @@
-{% component theorem(kind = "theorem", id = none, name = none) -%}
+{% component theorem(id, kind = "theorem", name = none) -%}
 {%- if name %}
 <aside class="marginnote">
 {{ name | markdown(inline = true) | safe }}
 </aside>
 {%- endif %}
-<div class="{{ kind }}"{% if id %} id="{{ id }}"{% endif %}>
+<div class="{{ kind }}" id="{{ id }}">
 {{ body | markdown | safe }}
 </div>
 {%- endcomponent theorem %}
